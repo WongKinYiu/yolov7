@@ -46,6 +46,8 @@ def ap_per_class(tp, conf, pred_cls, target_cls, v5_metric=False, plot=False, sa
         n_p = i.sum()  # number of predictions
 
         if n_p == 0 or n_l == 0:
+            if plot:
+                py.append(np.zeros_like(px))
             continue
         else:
             # Accumulate FPs and TPs
@@ -68,7 +70,9 @@ def ap_per_class(tp, conf, pred_cls, target_cls, v5_metric=False, plot=False, sa
 
     # Compute F1 (harmonic mean of precision and recall)
     f1 = 2 * p * r / (p + r + 1e-16)
-    if plot:
+    if plot and nc:
+        if names:
+            names = [names[int(c)] for c in unique_classes]
         plot_pr_curve(px, py, ap, Path(save_dir) / 'PR_curve.png', names)
         plot_mc_curve(px, f1, Path(save_dir) / 'F1_curve.png', names, ylabel='F1')
         plot_mc_curve(px, p, Path(save_dir) / 'P_curve.png', names, ylabel='Precision')
