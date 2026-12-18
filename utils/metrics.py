@@ -153,10 +153,9 @@ class ConfusionMatrix:
             else:
                 self.matrix[self.nc, gc] += 1  # background FP
 
-        if n:
-            for i, dc in enumerate(detection_classes):
-                if not any(m1 == i):
-                    self.matrix[dc, self.nc] += 1  # background FN
+        for i, dc in enumerate(detection_classes):
+            if not any(m1 == i):
+                self.matrix[dc, self.nc] += 1  # background FP
 
     def matrix(self):
         return self.matrix
